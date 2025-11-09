@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block title %}Analytics | TaskIQ{% endblock %}
+{% block content %}
+
+<h1 class="text-3xl font-bold text-green-600 mb-6 text-center">📊 Analytics Dashboard</h1>
+
+<div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto mb-10">
+  
+  <!-- 📈 Task Size Bar Chart -->
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-lg font-semibold mb-3 text-gray-700 text-center">Task Distribution by Size</h2>
+    <canvas id="taskSizeChart"></canvas>
+  </div>
+
+  <!-- 🥧 Task Status Pie Chart -->
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-lg font-semibold mb-3 text-gray-700 text-center">Task Status Overview</h2>
+    <canvas id="taskStatusChart"></canvas>
+  </div>
+</div>
+
+<!-- 👥 Employee Workload Chart -->
+<div class="max-w-5xl mx-auto bg-white p-6 rounded-xl shadow">
+  <h2 class="text-lg font-semibold mb-3 text-gray-700 text-center">Employee Workload Distribution</h2>
+  <canvas id="employeeChart"></canvas>
+</div>
+
+<!-- Embed Flask data -->
+<script id="analytics-data" type="application/json">
+  {{ {
+      'size': {'small': small_count, 'medium': medium_count, 'large': large_count},
+      'status': {'pending': pending_count, 'inprogress': inprogress_count, 'completed': completed_count},
+      'employees': {'names': employee_names, 'workloads': employee_workloads}
+    } | tojson }}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById('analytics-data').textContent);
+
+  // Task Size Chart
+  const ctx1 = document.getElementById('taskSizeChart');
+  new Chart(ctx1, {
+    type: 'bar',
+    data: {
+      labels: ['Small', 'Medium', 'Large'],
+      datasets: [{
+        label: 'Number of Tasks',
+        data: [data.size.small, data.size.medium, data.size.large],
+        backgroundColor: ['#93c5fd', '#60a5fa', '#2563eb']
+      }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+  });
+
+  // Task Status Pie Chart
+  const ctx2 = document.getElementById('taskStatusChart');
+  new Chart(ctx2, {
+    type: 'pie',
+    data: {
+      labels: ['Pending', 'In-Progress', 'Completed'],
+      datasets: [{
+        data: [data.status.pending, data.status.inprogress, data.status.completed],
+        backgroundColor: ['#fbbf24', '#60a5fa', '#34d399']
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  // Employee Workload Chart
+  const ctx3 = document.getElementById('employeeChart');
+  new Chart(ctx3, {
+    type: 'bar',
+    data: {
+      labels: data.employees.names,
+      datasets: [{
+        label: 'Workload (Tasks Assigned)',
+        data: data.employees.workloads,
+        backgroundColor: '#4ade80'
+      }]
+    },
+    options: {
+      responsive: true,
+      indexAxis: 'y',
+      scales: { x: { beginAtZero: true } }
+    }
+  });
+</script>
+
+{% endblock %}

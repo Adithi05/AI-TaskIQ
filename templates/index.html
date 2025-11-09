@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Home | TaskIQ{% endblock %}
+{% block content %}
+
+<section class="relative text-center mt-10 bg-[url('/static/images/hero-bg.jpg')] bg-cover bg-center rounded-2xl shadow-lg overflow-hidden">
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="relative z-10 py-20">
+    <h1 class="text-5xl font-bold text-white mb-4 drop-shadow-lg">AI-Powered Task Assignment System</h1>
+    <p class="text-lg text-blue-100 mb-8">
+      Streamline your workflow with intelligent automation and smart analytics.
+    </p>
+    <a href="/tasks" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition">Get Started</a>
+  </div>
+</section>
+
+
+<section class="grid md:grid-cols-3 gap-6 mt-16 text-center">
+  <div class="bg-gradient-to-br shadow-lg p-6 rounded-xl">
+    <h3 class="font-semibold text-lg mb-2">🧠 AI Intelligence</h3>
+    <p>Automatically predicts task complexity and assigns the right team members.</p>
+  </div>
+  <div class="bg-gradient-to-br shadow-lg p-6 rounded-xl">
+    <h3 class="font-semibold text-lg mb-2">📊 Analytics</h3>
+    <p>Track employee performance, workload, and productivity visually.</p>
+  </div>
+  <div class="bg-gradient-to-br shadow-lg p-6 rounded-xl">
+    <h3 class="font-semibold text-lg mb-2">⚙️ Smart Management</h3>
+    <p>Save time with a unified dashboard for all your task operations.</p>
+  </div>
+</section>
+<br>
+<br>
+
+<h1 class="text-4xl md:text-5xl font-bold text- mb-4 drop-shadow-lg">
+  Empower Your Team with <span id="typed" class="text-blue-500"></span>
+</h1>
+
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script>
+  new Typed('#typed', {
+    strings: ['AI Task Management', 'Smart Assignments', 'Real-Time Insights'],
+    typeSpeed: 60,
+    backSpeed: 30,
+    loop: true
+  });
+</script>
+
+
+{% endblock %}

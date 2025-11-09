@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Contact | TaskIQ{% endblock %}
+{% block content %}
+
+<div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-lg mt-10">
+  <h1 class="text-3xl font-bold text-blue-600 mb-4 text-center">Contact Us</h1>
+  <p class="text-gray-600 mb-6 text-center">Have questions or feedback? Send us a message below!</p>
+
+  {% if success %}
+  <div class="bg-green-100 text-green-700 p-3 rounded mb-4 text-center">
+    ✅ Your message has been received! Thank you.
+  </div>
+  {% endif %}
+
+  <form action="/contact" method="post" class="flex flex-col gap-3">
+    <input type="text" name="name" placeholder="Your Name" required class="border p-2 rounded-lg">
+    <input type="email" name="email" placeholder="Your Email" required class="border p-2 rounded-lg">
+    <textarea name="message" placeholder="Your Message" rows="4" required class="border p-2 rounded-lg"></textarea>
+    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+      Send Message
+    </button>
+  </form>
+</div>
+
+{% endblock %}

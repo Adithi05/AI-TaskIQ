@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Task Assigner{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- AOS Animation Library -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => { AOS.init(); });</script>
+
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 text-gray-800">
+
+  <!-- 🌐 NAVBAR -->
+  <nav class="bg-white shadow-md px-6 py-3 flex justify-between items-center sticky top-0 z-50">
+    <div class="text-2xl font-bold text-blue-600">
+      <a href="/">🤖 TaskIQ</a>
+    </div>
+    <div class="space-x-6">
+      <a href="/" class="hover:text-blue-600">Home</a>
+      <a href="/employees" class="hover:text-blue-600">Employees</a>
+      <a href="/tasks" class="hover:text-blue-600">Tasks</a>
+      <a href="/analytics" class="hover:text-blue-600">Analytics</a>
+      <a href="/about" class="hover:text-blue-600">About</a>
+      <a href="/contact" class="hover:text-blue-600">Contact</a>
+      {% if session.get('user') %}
+  <span class="text-gray-600">👋 {{ session['user'] }}</span>
+  <a href="/logout" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Logout</a>
+{% else %}
+  <a href="/login" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Login</a>
+{% endif %}
+</div>
+  </nav>
+
+  <!-- 🧱 PAGE CONTENT -->
+  <main class="p-8">
+    {% block content %}{% endblock %}
+  </main>
+
+<footer class="bg-gradient-to-r from-blue-100 to-blue-200 py-6 mt-10 text-center text-gray-700">
+  <p>Designed & Developed by Adithi | Copyright © 2025 TaskIQ</p>
+  <div class="flex justify-center gap-4 mt-2 text-blue-600">
+    <a href="#"><i class="fa-brands fa-github"></i></a>
+    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+  </div>
+</footer>
+
+<script src="https://kit.fontawesome.com/a2e0c1c1b9.js" crossorigin="anonymous"></script>
+
+</body>
+</html>

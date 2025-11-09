@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}About | TaskIQ{% endblock %}
+{% block content %}
+
+<section class="max-w-5xl mx-auto mt-10 text-center">
+  <h1 class="text-4xl font-bold text-blue-600 mb-4">About TaskIQ</h1>
+  <p class="text-gray-600 leading-relaxed mb-8">
+    TaskIQ is an AI-powered task management and allocation platform designed to simplify workforce organization.
+    It intelligently distributes work among employees based on task complexity, required skills, and team workload.
+  </p>
+
+ <div data-aos="fade-right" class="flex-1">
+    <img src="/static/images/about-team.jpg" alt="Team working" class="rounded-2xl shadow-lg">
+  </div>
+  <div data-aos="fade-left" class="flex-1">
+    <h2 class="text-3xl font-bold text-blue-600 mb-4">Empowering Smarter Workflows</h2>
+    <p class="text-gray-600 leading-relaxed">
+      At TaskIQ, we believe productivity should feel effortless. Our AI assigns tasks intelligently, ensuring teams work smarter, not harder.
+    </p>
+  </div>
+
+
+    <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition">
+      <h3 class="text-lg font-semibold text-green-600 mb-2">📊 Smart Analytics</h3>
+      <p class="text-gray-600">Dynamic dashboards display team workload, task progress, and productivity insights.</p>
+    </div>
+
+    <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition">
+      <h3 class="text-lg font-semibold text-yellow-600 mb-2">⚙️ Seamless Management</h3>
+      <p class="text-gray-600">Admins can manage employees, view tasks, and track performance in real-time.</p>
+    </div>
+  </div>
+
+  <div class="mt-10 text-left bg-white p-6 rounded-xl shadow-md">
+    <h2 class="text-2xl font-bold text-blue-600 mb-4">Technologies Used</h2>
+    <ul class="list-disc pl-8 text-gray-700">
+      <li>Python (Flask) for Backend Logic</li>
+      <li>MySQL for Database Management</li>
+      <li>TailwindCSS for Modern UI</li>
+      <li>Chart.js for Interactive Analytics</li>
+      <li>scikit-learn for Machine Learning Model</li>
+    </ul>
+  </div>
+
+  <div class="mt-10 bg-blue-50 p-6 rounded-xl">
+    <h2 class="text-xl font-semibold text-blue-700 mb-3">Our Vision</h2>
+    <p class="text-gray-700">
+      To make workplace automation intelligent, efficient, and human-friendly. TaskIQ bridges the gap between
+      artificial intelligence and real-world team management — empowering people, not replacing them.
+    </p>
+  </div>
+</section>
+
+{% endblock %}
